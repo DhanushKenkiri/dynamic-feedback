@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Feedback Loop - Vanilla Example</title>
+    <style>
+      body { font-family: ui-sans-serif, system-ui; margin: 0; background: #0f1220; color: #f1f5f9; }
+      .wrap { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+      .card { background:#171b2f; border:1px solid #2d375b; border-radius: 14px; padding: 20px; margin-bottom: 14px; }
+      button { border:1px solid #4f46e5; background: linear-gradient(90deg,#4f46e5,#7c3aed); color:#fff; border-radius:10px; padding:10px 14px; cursor:pointer; }
+      a { color: #93c5fd; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Vanilla App</h1>
+      <div class="card">
+        <p>Click actions to trigger the dynamic feedback popup.</p>
+        <button id="primary-btn">Primary Action</button>
+        <a href="#" id="learn-link">Learn More</a>
+      </div>
+      <div class="card">
+        <input placeholder="Type something" />
+        <button>Save Settings</button>
+      </div>
+    </div>
+
+    <script src="../../dist/index.global.js"></script>
+    <script>
+      const controller = window.OpenFeedbackLoop.createFeedbackLoop({
+        projectId: "vanilla-demo",
+        initialMode: "on",
+        storageEndpoint: "http://localhost:8787/api/feedback",
+        introCaption: "We created a unique feedback mechanism where users can quickly share feedback while navigating your product.",
+        quickPrompts: [
+          "What did you like most?",
+          "What should improve before the next step?",
+          "Was this action clear enough?",
+        ],
+      });
+
+      controller.start();
+    </script>
+  </body>
+</html>

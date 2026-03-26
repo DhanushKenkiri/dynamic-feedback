@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flask + Open Feedback Loop</title>
+  </head>
+  <body style="font-family: system-ui; padding: 24px;">
+    <h1>Flask page</h1>
+    <button>Create Order</button>
+    <button>Save Draft</button>
+
+    <script src="http://localhost:5173/dist/index.global.js"></script>
+    <script>
+      const controller = window.OpenFeedbackLoop.createFeedbackLoop({
+        projectId: "python-flask-demo",
+        initialMode: "on",
+        storageEndpoint: "http://localhost:8787/api/feedback",
+      });
+      controller.start();
+    </script>
+  </body>
+</html>

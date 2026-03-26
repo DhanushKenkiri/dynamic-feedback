@@ -1,0 +1,54 @@
+{
+  "name": "open-feedback-loop",
+  "version": "0.1.0",
+  "description": "Codebase-independent dynamic feedback popup SDK with pluggable AI providers",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs,iife --dts --global-name OpenFeedbackLoop --clean",
+    "build:server": "tsup server/index.ts --format esm,cjs --out-dir dist/server --clean",
+    "build:all": "npm run build && npm run build:server",
+    "dev": "tsx examples/vanilla/dev-server.ts",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "tsx scripts/smoke-test.ts"
+  },
+  "keywords": [
+    "feedback",
+    "widget",
+    "popup",
+    "ai",
+    "openai",
+    "anthropic",
+    "gemini",
+    "groq",
+    "sdk"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^24.0.0",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
